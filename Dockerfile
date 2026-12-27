@@ -8,7 +8,12 @@ WORKDIR /app
 # Python dependencies first (Docker layer cache), then Chromium + its system libs
 # so Playwright can render JavaScript pages on the server.
 COPY requirements.txt .
-RUN pip install -r requirements.txt && playwright install --with-deps chromium
+# libatomic1: the Playwright driver (Node) needs it before --with-deps can run on slim.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libatomic1 \
+    && pip install -r requirements.txt \
+    && playwright install --with-deps chromium \
+    && rm -rf /var/lib/apt/lists/*
 
 COPY . .
 
