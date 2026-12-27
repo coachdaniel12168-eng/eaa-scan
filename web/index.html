@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free EU Accessibility Act Compliance Scan | EAA Shield</title>
+<meta name="description" content="Get a free, AI-powered accessibility scan of your store in seconds. See your EU Accessibility Act compliance score and the exact fixes.">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  .spinner {
+    width: 22px; height: 22px; border-radius: 9999px;
+    border: 3px solid #e0e7ff; border-top-color: #4f46e5;
+    animation: spin .8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+  }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+
+<header class="border-b border-slate-200 bg-white">
+  <div class="mx-auto flex max-w-5xl items-center justify-between px-5 py-4">
+    <a href="#" class="text-lg font-semibold tracking-tight">EAA <span class="text-indigo-600">Shield</span></a>
+    <span class="text-xs text-slate-500">EU Accessibility Act compliance</span>
+  </div>
+</header>
+
+<main class="mx-auto max-w-5xl px-5">
+
+  <!-- Hero + form -->
+  <section class="pb-10 pt-14 text-center sm:pt-20">
+    <p class="text-sm font-medium text-indigo-600">Free &middot; No sign-up &middot; Results in seconds</p>
+    <h1 class="mx-auto mt-3 max-w-3xl text-3xl font-bold tracking-tight sm:text-5xl">
+      Is Your Store Compliant with the EU Accessibility Act?
+    </h1>
+    <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-600">
+      Get a free, AI-powered accessibility scan in seconds. No credit card required.
+    </p>
+
+    <form id="scan-form" class="mx-auto mt-8 flex max-w-xl flex-col gap-3 sm:flex-row" novalidate>
+      <label for="url" class="sr-only">Your website address</label>
+      <input id="url" name="url" type="text" inputmode="url" autocomplete="url" spellcheck="false"
+             placeholder="yourstore.com"
+             class="flex-1 rounded-xl border border-slate-300 bg-white px-4 py-3 text-base shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200">
+      <button id="scan-btn" type="submit"
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-base font-semibold text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-400 disabled:cursor-not-allowed disabled:opacity-60">
+        <span id="scan-btn-label">Scan My Website</span>
+        <span id="scan-btn-spinner" class="spinner hidden" aria-hidden="true"></span>
+      </button>
+    </form>
+    <p id="form-error" class="mt-3 hidden text-sm text-red-600" role="alert">Please type your website address first.</p>
+  </section>
+
+  <!-- Loading -->
+  <section id="loading" class="hidden pb-12" aria-live="polite">
+    <div class="mx-auto max-w-xl rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
+      <div class="flex items-center justify-center gap-3 font-medium text-slate-700">
+        <span class="spinner" aria-hidden="true"></span>
+        <span>AI is analyzing your site's contrast, labels, and images&hellip;</span>
+      </div>
+      <p class="mt-3 text-sm text-slate-500">This usually takes 3&ndash;8 seconds.</p>
+    </div>
+  </section>
+
+  <!-- Error -->
+  <section id="error" class="hidden pb-12" aria-live="assertive">
+    <div class="mx-auto max-w-xl rounded-2xl border border-red-200 bg-red-50 p-6 text-red-800">
+      <p class="font-semibold">We could not complete the scan</p>
+      <p id="error-text" class="mt-1 text-sm"></p>
+      <button id="retry-btn" type="button" class="mt-4 rounded-lg bg-white px-4 py-2 text-sm font-medium text-red-700 shadow-sm ring-1 ring-red-200 hover:bg-red-100">
+        Try again
+      </button>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section id="results" class="hidden pb-16" aria-live="polite">
+
+    <div class="flex flex-col items-center gap-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:flex-row sm:p-8">
+      <div class="shrink-0 text-center">
+        <p class="text-xs font-medium uppercase tracking-wide text-slate-500">Compliance score</p>
+        <div id="score-circle" class="mx-auto mt-3 flex h-32 w-32 items-center justify-center rounded-full border-8">
+          <span id="score-number" class="text-4xl font-bold leading-none">0</span>
+        </div>
+      </div>
+      <div class="min-w-0 flex-1 text-center sm:text-left">
+        <h2 id="score-label" class="text-2xl font-bold tracking-tight"></h2>
+        <p id="score-url" class="mt-1 truncate text-sm text-slate-500"></p>
+        <div id="score-chips" class="mt-4 flex flex-wrap justify-center gap-2 sm:justify-start"></div>
+        <p id="scan-meta" class="mt-3 text-xs text-slate-400"></p>
+      </div>
+    </div>
+
+    <div class="mt-8 flex items-center justify-between">
+      <h3 class="text-lg font-semibold">What we found</h3>
+      <span id="violations-count" class="text-sm text-slate-500"></span>
+    </div>
+
+    <div id="violations" class="mt-4 grid gap-4"></div>
+    <button id="show-all-btn" type="button" class="mt-4 hidden w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-700 hover:bg-slate-100">
+      Show all issues
+    </button>
+
+    <!-- Upsell -->
+    <div class="mt-10 rounded-2xl border border-indigo-100 bg-indigo-50 p-6 sm:p-8">
+      <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p class="text-lg font-bold tracking-tight text-slate-900">Don't want to fix these manually?</p>
+          <p class="mt-1 max-w-2xl text-slate-700">
+            Install the <strong>EAA Shield Plugin</strong> to auto-remediate these issues and get your official
+            Compliance Certificate for <strong>$49/mo</strong>.
+          </p>
+        </div>
+        <button id="plugin-btn" type="button"
+                class="shrink-0 rounded-xl bg-indigo-600 px-6 py-3 text-base font-semibold text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+          Get the Plugin
+        </button>
+      </div>
+
+      <div id="waitlist-box" class="mt-5 hidden">
+        <form id="waitlist-form" class="flex flex-col gap-2 sm:flex-row">
+          <label for="waitlist-email" class="sr-only">Email address</label>
+          <input id="waitlist-email" type="email" required placeholder="you@yourstore.com"
+                 class="flex-1 rounded-xl border border-indigo-200 bg-white px-4 py-3 text-base focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200">
+          <button type="submit"
+                  class="rounded-xl bg-slate-900 px-6 py-3 text-base font-semibold text-white hover:bg-slate-800">
+            Join Waitlist
+          </button>
+        </form>
+        <p id="waitlist-msg" class="mt-2 hidden text-sm font-medium text-emerald-700"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="border-t border-slate-200 bg-white">
+  <div class="mx-auto max-w-5xl px-5 py-6 text-xs text-slate-400">
+    Free scan checks a single page for missing alt text, low colour contrast and missing form labels.
+    Results are a guide, not legal advice.
+  </div>
+</footer>
+
+<script>
+  // Change this to the production API address when the backend is deployed.
+  const API_BASE = "https://eaa-scan-api.onrender.com";
+  const MAX_VISIBLE = 12;
+
+  const TYPE_LABELS = {
+    missing_alt_text: "Missing alt text",
+    low_contrast: "Low colour contrast",
+    form_label_missing: "Missing form label"
+  };
+  const SEV_STYLES = {
+    high: "bg-red-100 text-red-700",
+    medium: "bg-amber-100 text-amber-700",
+    low: "bg-slate-100 text-slate-600"
+  };
+
+  const form = document.getElementById("scan-form");
+  const urlInput = document.getElementById("url");
+  const scanBtn = document.getElementById("scan-btn");
+  const scanBtnLabel = document.getElementById("scan-btn-label");
+  const scanBtnSpinner = document.getElementById("scan-btn-spinner");
+  const formError = document.getElementById("form-error");
+  const loadingEl = document.getElementById("loading");
+  const errorEl = document.getElementById("error");
+  const errorText = document.getElementById("error-text");
+  const retryBtn = document.getElementById("retry-btn");
+  const resultsEl = document.getElementById("results");
+  const violationsEl = document.getElementById("violations");
+  const showAllBtn = document.getElementById("show-all-btn");
+
+  let lastData = null;
+  let expanded = false;
+
+  function setLoading(on) {
+    loadingEl.classList.toggle("hidden", !on);
+    scanBtn.disabled = on;
+    scanBtnLabel.textContent = on ? "Scanning…" : "Scan My Website";
+    scanBtnSpinner.classList.toggle("hidden", !on);
+  }
+
+  function showError(message) {
+    errorText.textContent = message;
+    errorEl.classList.remove("hidden");
+  }
+
+  function hideError() { errorEl.classList.add("hidden"); }
+
+  function theme(score) {
+    if (score >= 90) return { ring: "border-emerald-500", text: "text-emerald-600", chip: "bg-emerald-100 text-emerald-800", label: "Looking good" };
+    if (score >= 60) return { ring: "border-amber-400", text: "text-amber-500", chip: "bg-amber-100 text-amber-800", label: "Needs attention" };
+    return { ring: "border-red-500", text: "text-red-600", chip: "bg-red-100 text-red-800", label: "Needs work" };
+  }
+
+  function el(tag, cls, text) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  function chip(label, count, cls) {
+    return el("span", "rounded-full px-3 py-1 text-sm font-medium " + cls, label + ": " + count);
+  }
+
+  function renderViolation(v) {
+    const card = el("div", "rounded-2xl border border-slate-200 bg-white p-5 shadow-sm");
+    const head = el("div", "flex flex-wrap items-center gap-2");
+    head.appendChild(el("span", "rounded-full bg-slate-100 px-3 py-1 text-sm font-semibold text-slate-800",
+                        TYPE_LABELS[v.type] || v.type));
+    head.appendChild(el("span", "rounded-full px-2 py-0.5 text-xs font-medium " + (SEV_STYLES[v.severity] || SEV_STYLES.low),
+                        v.severity));
+
+    const aiOk = v.detail && v.detail.ai_status === "gemini";
+    if (aiOk) {
+      head.appendChild(el("span", "rounded-full bg-violet-100 px-2 py-0.5 text-xs font-semibold text-violet-700", "AI-written fix"));
+    }
+    card.appendChild(head);
+
+    const snippetEl = el("code", "mt-3 block overflow-x-auto rounded-lg bg-slate-900 px-3 py-2 text-xs text-slate-100", v.element || "");
+    card.appendChild(snippetEl);
+
+    const fix = el("p", "mt-3 text-sm " + (aiOk ? "font-medium text-slate-900" : "text-slate-600"), v.ai_fix_suggestion || "");
+    card.appendChild(fix);
+
+    if (aiOk && v.detail && v.detail.ai_alt_text) {
+      const alt = el("p", "mt-1 text-sm text-slate-600");
+      alt.appendChild(document.createTextNode("Suggested alt text: "));
+      alt.appendChild(el("span", "font-semibold text-violet-700", '"' + v.detail.ai_alt_text + '"'));
+      card.appendChild(alt);
+    }
+    return card;
+  }
+
+  function renderList(list) {
+    violationsEl.innerHTML = "";
+    if (!list.length) {
+      const ok = el("div", "rounded-2xl border border-emerald-200 bg-emerald-50 p-6 text-emerald-900");
+      ok.appendChild(el("p", "font-semibold", "Nothing found on this page."));
+      ok.appendChild(el("p", "mt-1 text-sm", "The checks we run (alt text, contrast, form labels) passed. A full audit covers more."));
+      violationsEl.appendChild(ok);
+    } else {
+      list.slice(0, expanded ? list.length : MAX_VISIBLE).forEach(v => violationsEl.appendChild(renderViolation(v)));
+    }
+    const more = list.length > MAX_VISIBLE;
+    showAllBtn.classList.toggle("hidden", !more);
+    showAllBtn.textContent = expanded ? "Show fewer" : "Show all " + list.length + " issues";
+  }
+
+  function render(data) {
+    lastData = data;
+    expanded = false;
+    const score = Number(data.score) || 0;
+    const t = theme(score);
+    const circle = document.getElementById("score-circle");
+    circle.className = "mx-auto mt-3 flex h-32 w-32 items-center justify-center rounded-full border-8 " + t.ring;
+    const num = document.getElementById("score-number");
+    num.className = "text-4xl font-bold leading-none " + t.text;
+    num.textContent = score;
+    document.getElementById("score-label").textContent = t.label + " — " + score + "/100";
+    document.getElementById("score-url").textContent = data.url_scanned || "";
+    document.getElementById("scan-meta").textContent =
+      "Scanned " + (data.timestamp || "") +
+      (typeof data.scan_seconds === "number" ? " · " + data.scan_seconds + "s" : "");
+
+    const chips = document.getElementById("score-chips");
+    chips.innerHTML = "";
+    const bt = (data.summary && data.summary.by_type) || {};
+    chips.appendChild(chip("Missing alt text", bt.missing_alt_text || 0, (bt.missing_alt_text ? "bg-red-100 text-red-800" : "bg-emerald-100 text-emerald-800")));
+    chips.appendChild(chip("Low contrast", bt.low_contrast || 0, (bt.low_contrast ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-800")));
+    chips.appendChild(chip("Missing labels", bt.form_label_missing || 0, (bt.form_label_missing ? "bg-red-100 text-red-800" : "bg-emerald-100 text-emerald-800")));
+
+    const list = data.violations || [];
+    document.getElementById("violations-count").textContent =
+      list.length ? list.length + " issue" + (list.length === 1 ? "" : "s") + " found" : "No issues found";
+    renderList(list);
+
+    errorEl.classList.add("hidden");
+    resultsEl.classList.remove("hidden");
+    resultsEl.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  async function scan(url) {
+    hideError();
+    resultsEl.classList.add("hidden");
+    setLoading(true);
+    try {
+      const res = await fetch(API_BASE + "/api/scan", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url: url, use_ai: true })
+      });
+      if (!res.ok) {
+        let detail = "";
+        try { detail = (await res.json()).detail || ""; } catch (e) { /* ignore */ }
+        if (res.status === 502) {
+          throw new Error("Could not reach this URL. Please check it and try again.");
+        }
+        throw new Error(detail || ("The scanner returned an error (" + res.status + "). Please try again."));
+      }
+      render(await res.json());
+    } catch (err) {
+      if (err && /Failed to fetch|NetworkError|Load failed/i.test(err.message || "")) {
+        showError("Could not reach the scanner service. Please make sure it is running and try again.");
+      } else {
+        showError((err && err.message) || "Something went wrong. Please try again.");
+      }
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    const v = urlInput.value.trim();
+    if (!v) { formError.classList.remove("hidden"); urlInput.focus(); return; }
+    formError.classList.add("hidden");
+    scan(v);
+  });
+
+  retryBtn.addEventListener("click", function () {
+    const v = urlInput.value.trim();
+    if (v) scan(v);
+  });
+
+  showAllBtn.addEventListener("click", function () {
+    if (!lastData) return;
+    expanded = !expanded;
+    renderList(lastData.violations || []);
+  });
+
+  // Upsell: reveal the waitlist form
+  document.getElementById("plugin-btn").addEventListener("click", function () {
+    const box = document.getElementById("waitlist-box");
+    box.classList.remove("hidden");
+    document.getElementById("waitlist-email").focus();
+  });
+
+  document.getElementById("waitlist-form").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    const emailInput = document.getElementById("waitlist-email");
+    const msg = document.getElementById("waitlist-msg");
+    const btn = e.target.querySelector("button[type=submit]");
+    const email = emailInput.value.trim();
+    if (!email) return;
+    btn.disabled = true;
+    msg.classList.add("hidden");
+    try {
+      const res = await fetch(API_BASE + "/api/waitlist", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email })
+      });
+      if (!res.ok) throw new Error("bad status " + res.status);
+      const data = await res.json().catch(function () { return {}; });
+      try { localStorage.setItem("eaa_waitlist_email", email); } catch (err) { /* ignore */ }
+      msg.textContent = (data && data.message === "Already on the list")
+        ? "You're already on the waitlist — we'll email you when the plugin opens."
+        : "Thanks — you're on the list. We'll email " + email + " when the plugin opens.";
+      msg.classList.remove("text-red-700");
+      msg.classList.add("text-emerald-700");
+      msg.classList.remove("hidden");
+      emailInput.value = "";
+    } catch (err) {
+      msg.textContent = "Could not save your email right now. Please try again.";
+      msg.classList.remove("text-emerald-700");
+      msg.classList.add("text-red-700");
+      msg.classList.remove("hidden");
+    } finally {
+      btn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>

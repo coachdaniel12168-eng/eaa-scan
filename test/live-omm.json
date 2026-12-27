@@ -1,0 +1,26 @@
+{
+  "url_scanned": "https://oneminutemagic.app",
+  "timestamp": "2026-12-26T21:45:09Z",
+  "score": 100,
+  "page": {
+    "title": "One Minute Magic — One-Minute Habit Tracker App",
+    "img_elements": 3,
+    "form_fields": 18,
+    "text_elements_checked": 217
+  },
+  "summary": {
+    "total_violations": 0,
+    "by_type": {
+      "missing_alt_text": 0,
+      "form_label_missing": 0,
+      "low_contrast": 0
+    },
+    "by_severity": {
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "max_listed_per_type": 50
+  },
+  "violations": []
+}

@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+test/
+*.png
+*.jsonl
+*.bak*
+README.md
+DEPLOY-AND-ADS.md

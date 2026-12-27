@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>EAA scanner test fixture</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #ffffff; color: #111111; }
+    .faint { color: #999999; font-size: 16px; }       /* fails AA: ~2.85:1 on white */
+    .ok { color: #111111; }
+    .btn { background: #1a5fd0; color: #ffffff; }
+    .dark { background: #222222; padding: 8px; }
+    .dark p { color: #333333; }                        /* fails AA on dark background */
+  </style>
+</head>
+<body>
+  <h1>Planted problems</h1>
+
+  <img src="product.jpg" width="200" height="120">
+  <img src="decor.svg" alt="" width="20" height="20">
+  <img src="ok.png" alt="Front view of a blue cotton t-shirt" width="100" height="60">
+  <img src="decor2.svg" alt="" role="presentation" width="20" height="20">
+
+  <p class="faint">This pale grey sentence fails the contrast test.</p>
+  <p class="ok">This dark sentence passes the contrast test.</p>
+  <div class="dark"><p>Dark grey text on a near-black background also fails.</p></div>
+  <p class="btn">White on blue passes.</p>
+
+  <form>
+    <input type="text" name="first_name" placeholder="Your name">
+    <label for="email">Email address</label>
+    <input type="email" id="email" name="email">
+    <input type="hidden" name="token" value="abc">
+    <input type="submit" value="Send">
+    <input type="password" aria-label="Password" name="pw">
+    <select name="country"><option>UK</option></select>
+    <textarea name="msg" id="msg"></textarea>
+    <label for="msg">Message</label>
+  </form>
+
+  <script>
+    // Dynamic content: appears after load, so a plain HTML fetch would miss it.
+    setTimeout(() => {
+      const img = document.createElement('img');
+      img.src = 'late-loaded.jpg';
+      img.width = 120; img.height = 60;
+      document.body.appendChild(img);
+    }, 300);
+  </script>
+</body>
+</html>

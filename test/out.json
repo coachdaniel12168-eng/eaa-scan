@@ -1,0 +1,111 @@
+{
+  "url_scanned": "file:///C:/Users/Amber/projects/eaa-scan/test/fixture.html",
+  "timestamp": "2026-12-26T21:45:06Z",
+  "score": 40,
+  "page": {
+    "title": "EAA scanner test fixture",
+    "img_elements": 5,
+    "form_fields": 7,
+    "text_elements_checked": 7
+  },
+  "summary": {
+    "total_violations": 7,
+    "by_type": {
+      "missing_alt_text": 3,
+      "form_label_missing": 2,
+      "low_contrast": 2
+    },
+    "by_severity": {
+      "high": 5,
+      "medium": 2,
+      "low": 0
+    },
+    "max_listed_per_type": 50
+  },
+  "violations": [
+    {
+      "type": "missing_alt_text",
+      "element": "<img src=\"product.jpg\" width=\"200\" height=\"120\">",
+      "severity": "high",
+      "ai_fix_suggestion": "Add alt text: a short description of what the picture shows and why it matters (e.g. alt=\"Blue cotton t-shirt, front view\"). File: product.jpg. If the image is purely decorative use role=\"presentation\" and alt=\"\".",
+      "detail": {
+        "src": "file:///C:/Users/Amber/projects/eaa-scan/test/product.jpg",
+        "alt_attr": "missing"
+      }
+    },
+    {
+      "type": "missing_alt_text",
+      "element": "<img src=\"decor.svg\" alt=\"\" width=\"20\" height=\"20\">",
+      "severity": "high",
+      "ai_fix_suggestion": "Add alt text: a short description of what the picture shows and why it matters (e.g. alt=\"Blue cotton t-shirt, front view\"). File: decor.svg. If the image is purely decorative use role=\"presentation\" and alt=\"\".",
+      "detail": {
+        "src": "file:///C:/Users/Amber/projects/eaa-scan/test/decor.svg",
+        "alt_attr": "empty"
+      }
+    },
+    {
+      "type": "missing_alt_text",
+      "element": "<img src=\"late-loaded.jpg\" width=\"120\" height=\"60\">",
+      "severity": "high",
+      "ai_fix_suggestion": "Add alt text: a short description of what the picture shows and why it matters (e.g. alt=\"Blue cotton t-shirt, front view\"). File: late-loaded.jpg. If the image is purely decorative use role=\"presentation\" and alt=\"\".",
+      "detail": {
+        "src": "file:///C:/Users/Amber/projects/eaa-scan/test/late-loaded.jpg",
+        "alt_attr": "missing"
+      }
+    },
+    {
+      "type": "form_label_missing",
+      "element": "<input type=\"text\" name=\"first_name\" placeholder=\"Your name\">",
+      "severity": "high",
+      "ai_fix_suggestion": "Add <label for=\"...\">...</label> next to this field, or aria-label=\"...\" naming what to type (e.g. \"Email address\").",
+      "detail": {
+        "tag": "input",
+        "type": "text",
+        "id": "",
+        "name": "first_name"
+      }
+    },
+    {
+      "type": "form_label_missing",
+      "element": "<select name=\"country\"><option>UK</option></select>",
+      "severity": "high",
+      "ai_fix_suggestion": "Add <label for=\"...\">...</label> next to this field, or aria-label=\"...\" naming what to type (e.g. \"Email address\").",
+      "detail": {
+        "tag": "select",
+        "type": "",
+        "id": "",
+        "name": "country"
+      }
+    },
+    {
+      "type": "low_contrast",
+      "element": "<p class=\"faint\">This pale grey sentence fails the contrast test.</p>",
+      "severity": "medium",
+      "ai_fix_suggestion": "Text #999999 on #ffffff measures 2.85:1; WCAG AA needs 4.5:1. Change the text colour to #000000 (or darken the background). Text: \"This pale grey sentence fails the contrast test.\"",
+      "detail": {
+        "text": "This pale grey sentence fails the contrast test.",
+        "foreground": "#999999",
+        "background": "#ffffff",
+        "ratio": 2.85,
+        "needed": 4.5,
+        "font_size_px": 16,
+        "large_text": false
+      }
+    },
+    {
+      "type": "low_contrast",
+      "element": "<p>Dark grey text on a near-black background also fails.</p>",
+      "severity": "medium",
+      "ai_fix_suggestion": "Text #333333 on #222222 measures 1.26:1; WCAG AA needs 4.5:1. Change the text colour to #FFFFFF (or darken the background). Text: \"Dark grey text on a near-black background also fails.\"",
+      "detail": {
+        "text": "Dark grey text on a near-black background also fails.",
+        "foreground": "#333333",
+        "background": "#222222",
+        "ratio": 1.26,
+        "needed": 4.5,
+        "font_size_px": 16,
+        "large_text": false
+      }
+    }
+  ]
+}
